@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUE YING ⚡ Pairing</title>
+<style>
+body{ background:#0a0a0a; color:white; font-family:sans-serif; text-align:center; padding:30px }
+input{ padding:14px; width:85%; border-radius:12px; border:none; font-size:16px }
+button{ padding:14px 25px; background:#a855f7; color:white; border:none; border-radius:12px; font-size:16px; margin-top:15px }
+#code{ font-size:32px; margin-top:20px; letter-spacing:5px; color:#a855f7 }
+</style>
+</head>
+<body>
+<h1>⚡ YUE YING ⚡</h1>
+<p>Enter your number to link</p>
+<input id="num" placeholder="2348071569915" />
+<br>
+<button onclick="getCode()">GENERATE PAIRING CODE</button>
+<div id="code"></div>
+<script>
+async function getCode(){
+  let n = document.getElementById('num').value
+  document.getElementById('code').innerText = 'Loading...'
+  let r = await fetch('/code?number='+n)
+  let j = await r.json()
+  document.getElementById('code').innerText = j.code || j.message
+}
+</script>
+</body>
+</html>
